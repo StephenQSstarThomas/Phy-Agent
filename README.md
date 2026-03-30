@@ -59,13 +59,16 @@ uv sync        # or: pip install -e .
 # Required — your OpenAI-compatible API key
 export OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxx
 
-# Optional — override model, base URL, or max attempts
-export MODEL_NAME=gpt-4o                  # default: gpt-4o
-export OPENAI_BASE_URL=https://...        # default: OpenAI API
-export MAX_ATTEMPTS=10                    # default: 10
+# Required for third-party providers (auto-appends /v1)
+export OPENAI_BASE_URL=https://yunwu.ai
+
+# Optional — model names
+export OPENAI_MODEL=gpt-4o                    # default: gpt-4o
+export OPENAI_SMALL_FAST_MODEL=gpt-4o         # lighter model for verifier/reviser
+export MAX_ATTEMPTS=10                        # default: 10
 ```
 
-Any OpenAI-compatible provider works — OpenAI, DeepSeek, Together AI, local vLLM, etc. Just set `OPENAI_BASE_URL` to the provider's endpoint.
+Any OpenAI-compatible provider works — OpenAI, DeepSeek, Together AI, yunwu.ai, local vLLM, etc. The framework auto-appends `/v1` to the base URL if missing.
 
 ### 3. Run
 
@@ -157,7 +160,7 @@ usage: run.py [-h] --problem PROBLEM [--max-attempts N] [--model MODEL] [-v]
 Arguments:
   --problem PROBLEM     Path to a .txt/.tex file, or an inline problem string
   --max-attempts N      Max verification loop iterations (default: 10)
-  --model MODEL         Override MODEL_NAME env var (e.g. gpt-4o, deepseek-chat)
+  --model MODEL         Override OPENAI_MODEL env var (e.g. gpt-4o, deepseek-chat)
   -v, --verbose         Enable debug logging
 ```
 
@@ -166,12 +169,11 @@ Arguments:
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `OPENAI_API_KEY` | Yes | — | API key for your LLM provider |
-| `MODEL_NAME` | No | `gpt-4o` | Model name passed to LiteLlm |
-| `OPENAI_BASE_URL` | No | OpenAI API | Base URL for OpenAI-compatible endpoint |
+| `OPENAI_MODEL` | No | `gpt-4o` | Model name for the Generator agent |
+| `OPENAI_BASE_URL` | No | OpenAI API | Base URL (auto-appends /v1) |
+| `OPENAI_SMALL_FAST_MODEL` | No | `$OPENAI_MODEL` | Model for Verifier and Reviser agents |
 | `MAX_ATTEMPTS` | No | `10` | Max Generate-Verify-Revise iterations |
-| `GENERATOR_MODEL` | No | `$MODEL_NAME` | Override model for the Generator agent |
-| `VERIFIER_MODEL` | No | `$MODEL_NAME` | Override model for the Verifier agent |
-| `REVISER_MODEL` | No | `$MODEL_NAME` | Override model for the Reviser agent |
+| `GENERATOR_MODEL` | No | `$OPENAI_MODEL` | Override model for the Generator agent |
 
 ## Project Structure
 

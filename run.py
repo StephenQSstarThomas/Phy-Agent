@@ -4,9 +4,10 @@
 Environment variables are read from the system environment.
 Export before running:
     export OPENAI_API_KEY=sk-...
-    export MODEL_NAME=gpt-4o          # optional, default gpt-4o
-    export OPENAI_BASE_URL=https://... # optional
-    export MAX_ATTEMPTS=10             # optional, default 10
+    export OPENAI_BASE_URL=https://yunwu.ai   # auto-appends /v1
+    export OPENAI_MODEL=gpt-4o                # optional, default gpt-4o
+    export OPENAI_SMALL_FAST_MODEL=gpt-4o     # optional, for verifier/reviser
+    export MAX_ATTEMPTS=10                    # optional, default 10
 """
 
 import argparse
@@ -61,7 +62,7 @@ async def run_solver(problem: str, max_attempts: int) -> None:
     print("=" * 70)
     print("  PHY-AGENT: Mathematical Problem Solver")
     print("=" * 70)
-    print(f"\nModel: {os.getenv('MODEL_NAME', 'gpt-4o')}")
+    print(f"\nModel: {os.getenv('OPENAI_MODEL', 'gpt-4o')}")
     print(f"Max attempts: {max_attempts}")
     print(f"\nProblem:\n{problem}")
     print("-" * 70)
@@ -123,7 +124,7 @@ def main():
         "--model",
         type=str,
         default=None,
-        help="Override MODEL_NAME (e.g. gpt-4o, deepseek-chat).",
+        help="Override OPENAI_MODEL (e.g. gpt-4o, deepseek-chat).",
     )
     parser.add_argument(
         "--verbose", "-v",
@@ -136,7 +137,7 @@ def main():
 
     # Override model if specified via CLI
     if args.model:
-        os.environ["MODEL_NAME"] = args.model
+        os.environ["OPENAI_MODEL"] = args.model
 
     # Validate API key
     if not os.getenv("OPENAI_API_KEY"):
