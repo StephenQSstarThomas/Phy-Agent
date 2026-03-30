@@ -32,17 +32,16 @@ def setup_logging(verbose: bool = False) -> None:
 
 async def run_solver(problem: str, max_attempts: int) -> None:
     from google.adk.runners import InMemoryRunner, RunConfig
-    from google.adk.sessions import InMemorySessionService
     from google.genai import types
 
     from phy_agent.agent import root_agent
 
     root_agent.max_attempts = max_attempts
 
-    session_service = InMemorySessionService()
     runner = InMemoryRunner(agent=root_agent, app_name="phy_agent")
 
-    session = await session_service.create_session(
+    # Create session on the runner's own internal session service
+    session = await runner.session_service.create_session(
         app_name="phy_agent",
         user_id="user",
         session_id="session_1",
