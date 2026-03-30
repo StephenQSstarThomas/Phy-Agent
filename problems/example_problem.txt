@@ -1,0 +1,6 @@
+Let $a$, $b$, and $c$ be positive real numbers such that $a + b + c = 1$.
+
+Prove that:
+$$\frac{a}{b} + \frac{b}{c} + \frac{c}{a} \geq \frac{1}{a} + \frac{1}{b} + \frac{1}{c} - 3$$
+
+and determine when equality holds.
