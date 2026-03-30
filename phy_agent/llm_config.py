@@ -9,7 +9,12 @@ Reads from environment variables:
 
 import os
 
+import litellm
 from google.adk.models.lite_llm import LiteLlm
+
+# Let litellm silently drop params unsupported by certain models
+# (e.g. gpt-5 rejects temperature != 1)
+litellm.drop_params = True
 
 
 def _normalize_base_url(url: str | None) -> str | None:
